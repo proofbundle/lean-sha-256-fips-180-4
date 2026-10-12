@@ -1,0 +1,20 @@
+{
+ "generator": "tools/gen_sha256_million.py",
+ "per_file": 30,
+ "files": 521,
+ "blocks": 15625,
+ "rfc6234_txt_sha256": "8f39f02a57bfd1da15634706724a585766e6223f77ecdaf243cad16cd3a1aa1b",
+ "rfc_digest": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
+ "script_reference_digest": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0",
+ "hashlib_check": true,
+ "final_state": [
+  "0x7ada70eb",
+  "0x68068a22",
+  "0x2f2f02c7",
+  "0x7f9376c2",
+  "0x70501a1f",
+  "0xd25beac6",
+  "0x280325fc",
+  "0x2950ab39"
+ ]
+}

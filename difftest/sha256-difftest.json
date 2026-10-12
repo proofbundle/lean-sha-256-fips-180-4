@@ -1,0 +1,23 @@
+{
+ "schema": "PB-DIFFTEST-1",
+ "algorithm": "sha256",
+ "n": 1000,
+ "seed_hex": "70622d646966662d7368612d32303236313031312d7231",
+ "generator": "HMAC-SHA256 counter stream over seed",
+ "harness_sha256": "8874ce7af99e1488fc2168779a1a3ceee9c68cc14f09411b0d10a4001c128aac",
+ "lean_exe": ".lake/build/bin/sha256-cli",
+ "lean_exe_sha256": "2cc3642b82221d44726663a30ec48d0418cc700405d9830276bcd262f7dcf793",
+ "node_version": "v24.19.0",
+ "openssl_version": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+ "inputs_sha256": "a7b908ca2688954e91898be47be35f7cdd5486bc4836e5458ebbba3c84f9624c",
+ "lean_outputs_sha256": "8af404049e4cbc69a5db786de67dfbb98f040bdc39de97322d0827a4fe521896",
+ "node_outputs_sha256": "8af404049e4cbc69a5db786de67dfbb98f040bdc39de97322d0827a4fe521896",
+ "agree": 1000,
+ "disagree": 0,
+ "mismatches": [],
+ "openssl_subset": 20,
+ "openssl_disagree_vs_node": [],
+ "wall_ms": 221860,
+ "lengths_min": 0,
+ "lengths_max": 3992
+}

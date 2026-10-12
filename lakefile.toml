@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name = "algo-sha-256"
+version = "0.1.0"
+# `lake build` builds the core library (implementation, arithmetic, theorems, KATs, hostile suites, audit).
+# The 10^6 x 'a' checkpoint chain (521 generated modules, ~2 h of kernel time) is the separate library
+# `SHA256Million`, built explicitly with `lake build SHA256Million`; its timing is reported on its own.
+defaultTargets = ["SHA256"]
+
+[[lean_lib]]
+name = "SHA256"
+srcDir = "lean"
+roots = ["SHA256"]
+globs = ["SHA256TablesX", "SHA256TablesA", "SHA256", "SHA256Arith", "SHA256KAT", "SHA256Hostile", "SHA256HostilePad", "SHA256Theorems", "SHA256Iter", "SHA256MillionBridge", "SHA256Audit"]
+
+[[lean_lib]]
+name = "SHA256Million"
+srcDir = "lean"
+roots = ["SHA256Million"]
+globs = ["SHA256M.+", "SHA256Million"]
+
+[[lean_exe]]
+name = "sha256-cli"
+srcDir = "lean"
+root = "SHA256Main"

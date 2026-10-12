@@ -1,0 +1,94 @@
+{
+ "generator": "tools/gen_sha2_kats.py",
+ "algorithm": "SHA256",
+ "sources": {
+  "shabytetestvectors.zip": "929ef80b7b3418aca026643f6f248815913b60e01741a44bba9e118067f4c9b8",
+  "shabytetestvectors/SHA256ShortMsg.rsp": "75e1cb83994638481808e225b9eb0c1ebd0c232d952ac42b61abce6363be283c",
+  "rfc6234.txt": "8f39f02a57bfd1da15634706724a585766e6223f77ecdaf243cad16cd3a1aa1b",
+  "NIST.FIPS.180-4.pdf": "0455b406d89648d20cbde375561e19c245b9815e894164c2670772e3d54deb82"
+ },
+ "kats": [
+  {
+   "name": "cavp_len0",
+   "source": "shabytetestvectors/SHA256ShortMsg.rsp",
+   "line": 8,
+   "bits": 0,
+   "msg_hex": "",
+   "md_hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "cavp_len440",
+   "source": "shabytetestvectors/SHA256ShortMsg.rsp",
+   "line": 228,
+   "bits": 440,
+   "msg_hex": "3ebfb06db8c38d5ba037f1363e118550aad94606e26835a01af05078533cc25f2f39573c04b632f62f68c294ab31f2a3e2a1a0d8c2be51",
+   "md_hex": "6595a2ef537a69ba8583dfbf7f5bec0ab1f93ce4c8ee1916eff44a93af5749c4"
+  },
+  {
+   "name": "cavp_len448",
+   "source": "shabytetestvectors/SHA256ShortMsg.rsp",
+   "line": 232,
+   "bits": 448,
+   "msg_hex": "2d52447d1244d2ebc28650e7b05654bad35b3a68eedc7f8515306b496d75f3e73385dd1b002625024b81a02f2fd6dffb6e6d561cb7d0bd7a",
+   "md_hex": "cfb88d6faf2de3a69d36195acec2e255e2af2b7d933997f348e09f6ce5758360"
+  },
+  {
+   "name": "cavp_len504",
+   "source": "shabytetestvectors/SHA256ShortMsg.rsp",
+   "line": 260,
+   "bits": 504,
+   "msg_hex": "e2f76e97606a872e317439f1a03fcd92e632e5bd4e7cbc4e97f1afc19a16fde92d77cbe546416b51640cddb92af996534dfd81edb17c4424cf1ac4d75aceeb",
+   "md_hex": "18041bd4665083001fba8c5411d2d748e8abbfdcdfd9218cb02b68a78e7d4c23"
+  },
+  {
+   "name": "cavp_len512",
+   "source": "shabytetestvectors/SHA256ShortMsg.rsp",
+   "line": 264,
+   "bits": 512,
+   "msg_hex": "5a86b737eaea8ee976a0a24da63e7ed7eefad18a101c1211e2b3650c5187c2a8a650547208251f6d4237e661c7bf4c77f335390394c37fa1a9f9be836ac28509",
+   "md_hex": "42e61e174fbb3897d6dd6cef3dd2802fe67b331953b06114a65c772859dfc1aa"
+  },
+  {
+   "name": "rfc6234_test1_test1",
+   "source": "rfc6234.txt",
+   "line": 5519,
+   "repeat": 1,
+   "msg_ascii": "abc",
+   "msg_hex": "616263",
+   "md_hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+  },
+  {
+   "name": "rfc6234_test2_test2_1",
+   "source": "rfc6234.txt",
+   "line": 5519,
+   "repeat": 1,
+   "msg_ascii": "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq",
+   "msg_hex": "6162636462636465636465666465666765666768666768696768696a68696a6b696a6b6c6a6b6c6d6b6c6d6e6c6d6e6f6d6e6f706e6f7071",
+   "md_hex": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+  },
+  {
+   "name": "rfc6234_test3_test3",
+   "source": "rfc6234.txt",
+   "line": 5519,
+   "repeat": 1000000,
+   "msg_ascii": "a",
+   "msg_hex": "61",
+   "md_hex": "cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0"
+  }
+ ],
+ "constants_check": {
+  "K_run_found_in_fips_text": true,
+  "K_count": 64,
+  "H_each_found": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "method": "pdftotext -layout; exact contiguous run match for K; substring match for each H word"
+ }
+}
