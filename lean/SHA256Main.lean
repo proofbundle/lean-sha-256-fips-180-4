@@ -1,6 +1,6 @@
--- SPDX-License-Identifier: GPL-3.0-or-later
+-- SPDX-License-Identifier: Apache-2.0 OR MIT
 import SHA256
-/-! Command-line driver for differential testing (E3). Not part of the audited library: it only
+/-! Command-line driver for differential testing. Not part of the audited library: it only
 parses hex text from stdin into own `Byte` lists, runs `sha256`, and prints hex. -/
 open SHA256
 

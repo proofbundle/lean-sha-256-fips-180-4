@@ -1,4 +1,4 @@
--- SPDX-License-Identifier: GPL-3.0-or-later
+-- SPDX-License-Identifier: Apache-2.0 OR MIT
 import SHA256
 /-! Iterated compression of one fixed block, with the lemmas that compose checkpoint chains.
 The iterator is parametrized over an abstract step `f` so that its unfolding lemmas are checked

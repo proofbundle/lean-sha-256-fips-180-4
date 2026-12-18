@@ -1,48 +1,52 @@
-# SHA-256 in Lean 4, closed by kernel computation against FIPS 180-4
+# SHA-256 in Lean 4
 
-SHA-256 as specified in FIPS 180-4, implemented in Lean 4 (v4.34.0) with no Mathlib dependency. Every result in this repository is a theorem checked by the Lean kernel.
+SHA-256 (FIPS 180-4) written in Lean 4 (v4.34.0) without Mathlib.
 
-## Principal result
+## What is proved
+
+The SHA-256 digest of one million bytes of `a` (RFC 6234 TEST3):
 
 ```
 theorem SHA256.M.sha256_million : sha256 (repA 1000000) = digestMillion
 ```
 
-`digestMillion` is `cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0`, the reference digest of 1,000,000 repetitions of the byte `0x61` ('a') given in FIPS 180-4 and RFC 6234 (TEST3). The proof chains 521 checkpoint modules (`lean/SHA256M/`) across all 15,626 compression blocks of the padded message.
+where `digestMillion` is `cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0`. The 15,625 compressions of the `a` blocks are split across 521 generated modules in `lean/SHA256M/` (16,146 theorems). `lean/SHA256Million.lean` adds the final padding block and `lean/SHA256MillionBridge.lean` connects the chain to `sha256`.
 
-`#print axioms` reports that `sha256_million`, `chain_all`, `final_compress` and `padBlock_eq` depend on no axioms: [`records/2026-12-11_axiom-audit-million.out`](records/2026-12-11_axiom-audit-million.out), produced by [`records/2026-12-11_axiom-audit-million.lean`](records/2026-12-11_axiom-audit-million.lean).
+The core library has 124 further theorems:
 
-`lake build SHA256Million` completed 531 jobs with exit status 0, wall-clock 3:00:15: [`records/2026-12-11_lake-build-SHA256Million.log`](records/2026-12-11_lake-build-SHA256Million.log).
+- 7 known-answer theorems (`lean/SHA256KAT.lean`): the digests of NIST `SHA256ShortMsg.rsp` at message lengths 0, 440, 448, 504 and 512 bits, and of RFC 6234 TEST1 and TEST2_1.
+- 28 theorems about malformed input (`lean/SHA256Hostile.lean`, `lean/SHA256HostilePad.lean`). Padding without the 0x80 byte, with 0x01 in its place, with a little-endian length or with a byte length gives a digest different from the reference at 55, 56 and 64 bytes. Dropping the last byte, or flipping the first bit, changes the digest. Block counts, padded lengths and the second padding block are stated at the one-block/two-block boundary.
+- 17 structural theorems (`lean/SHA256Theorems.lean`) and 8 lemmas for chaining compression steps (`lean/SHA256Iter.lean`).
+- 44 arithmetic lemmas on natural numbers (`lean/SHA256Arith.lean`).
+- 20 theorems in the million-byte files above.
 
-## Library
+## What is not proved
 
-`SHA256`, `SHA256Arith`, `SHA256Theorems`, `SHA256Iter` — the hash function, its 32-bit word arithmetic, and the structural theorems.
+That `sha256` equals FIPS 180-4 for every input. The theorems cover the inputs listed above.
 
-`SHA256KAT` — known-answer theorems against the NIST CAVP byte-oriented vectors.
+## Axiom audit
 
-`SHA256Hostile`, `SHA256HostilePad` — adversarial theorems: each malformed padding construction (incorrect delimiter byte, among others) is proved to produce a digest unequal to the CAVP reference at message lengths of 440, 448 and 512 bits.
+- `records/2026-11-14_axiom-audit-sha256.out`: the output of `lean/SHA256Audit.lean`, 210 declarations.
+- `records/2026-11-14_axiom-audit-sha256-supplement.out`: the output of `records/2026-11-14_axiom-audit-sha256-supplement.lean`, 29 declarations not in that driver.
+- `records/2026-12-11_axiom-audit-million.out`: the output of `records/2026-12-11_axiom-audit-million.lean`, for `sha256_million`, `chain_all`, `final_compress` and `padBlock_eq`. `records/2026-12-11_lake-build-SHA256Million.log` is the build it ran after (exit 0, 3 h 0 min).
 
-`SHA256Audit` — enumerates the library's declarations and prints the axiom dependencies of each.
+Every line in those outputs reads `does not depend on any axioms`, and each of the 124 theorems outside `lean/SHA256M/` appears in one of them. The checkpoint theorems are not listed one by one. `chain_all` is built from them, so its line covers them too.
+
+Those runs were on the same Lean sources as commit `5c8ca77`. Later commits change comments and README text only.
+
+`difftest/sha256-difftest.json` records a comparison of the `sha256-cli` executable with Node's SHA-256 on 1,000 generated inputs: 1,000 agree. The script that ran it is not in this repository.
 
 ## Ground truth
 
-`ground-truths/` holds the reference documents the theorems are stated against: NIST FIPS 180-4, RFC 6234, and the NIST SHA byte test vector archive, with their SHA-256 digests in `SOURCES.sha256`.
+`ground-truths/` holds FIPS 180-4, RFC 6234 and the NIST SHA byte test vectors, with their SHA-256 digests in `SOURCES.sha256`. Files headed "Generated" in `lean/` were written by scripts that are not in this repository; the theorems check their values.
 
 ## Build
 
 ```
 lake build                 # core library
-lake build SHA256Million   # the 10^6 'a' chain, built separately
+lake build SHA256Million   # the million-byte proof, about 3 hours
 ```
-
-Toolchain is pinned in `lean-toolchain`.
-
-## Dates
-
-Source files carry their original modification dates (October 2026). The million-'a' build and axiom audit are dated 11 December 2026. `MANIFEST.tsv` lists SHA-256, SHA3-384 and BLAKE3 for every file; `MANIFEST.tsv.ots` is an OpenTimestamps proof over it.
 
 ## License
 
-GPL-3.0-or-later.
-
-ProofBundle
+Apache-2.0 OR MIT, at your choice; the texts are in `LICENSE-APACHE` and `LICENSE-MIT`. The documents in `ground-truths/` are published by NIST and the IETF, keep their publishers' terms, and are not covered by this license.
