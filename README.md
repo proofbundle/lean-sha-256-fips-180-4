@@ -28,13 +28,11 @@ That `sha256` equals FIPS 180-4 for every input. The theorems cover the inputs l
 
 - `records/2026-11-14_axiom-audit-sha256.out`: the output of `lean/SHA256Audit.lean`, 210 declarations.
 - `records/2026-11-14_axiom-audit-sha256-supplement.out`: the output of `records/2026-11-14_axiom-audit-sha256-supplement.lean`, 29 declarations not in that driver.
-- `records/2026-12-11_axiom-audit-million.out`: the output of `records/2026-12-11_axiom-audit-million.lean`, for `sha256_million`, `chain_all`, `final_compress` and `padBlock_eq`. `records/2026-12-11_lake-build-SHA256Million.log` is the build it ran after (exit 0, 3 h 0 min).
+- `records/2026-12-11_axiom-audit-million.out`: the output of `records/2026-12-11_axiom-audit-million.lean`, for `sha256_million`, `chain_all`, `final_compress` and `padBlock_eq`. `records/2026-12-11_lake-build-SHA256Million.log` is the build it ran after (exit 0, 3 h 0 min). To reproduce the million-byte result from this repository, run `lake build SHA256Million` (about 3 hours) and then `lake env lean records/2026-12-11_axiom-audit-million.lean`, and compare its output with `records/2026-12-11_axiom-audit-million.out`.
 
 Every line in those outputs reads `does not depend on any axioms`, and each of the 124 theorems outside `lean/SHA256M/` appears in one of them. The checkpoint theorems are not listed one by one. `chain_all` is built from them, so its line covers them too.
 
 Those runs were on the same Lean sources as commit `5c8ca77`. Later commits change comments and README text only.
-
-`difftest/sha256-difftest.json` records a comparison of the `sha256-cli` executable with Node's SHA-256 on 1,000 generated inputs: 1,000 agree. The script that ran it is not in this repository.
 
 ## Ground truth
 
